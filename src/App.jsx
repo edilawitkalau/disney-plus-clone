@@ -8,6 +8,7 @@ const links = [["/home", "Home"], ["/search", "Search"], ["/watchlist", "Watchli
 
 export default function App() {
   const [user, setUser] = useState(undefined);
+  const [open, setOpen] = useState(false);
   useEffect(() => onAuthStateChanged(auth, setUser), []);
   const login = () => signInWithPopup(auth, provider).catch((e) => alert(e.message));
 
@@ -19,13 +20,16 @@ export default function App() {
         <Link to="/"><img className="logo" src="/images/logo.svg" alt="Disney+ clone" /></Link>
         {user ? (
           <>
-            <nav>{links.map(([to, label]) => (
+            <button className="burger" aria-label="Menu" aria-expanded={open} onClick={() => setOpen(!open)}>
+              {open ? "✕" : "☰"}
+            </button>
+            <nav className={open ? "open" : ""} onClick={() => setOpen(false)}>{links.map(([to, label]) => (
               <NavLink key={to} to={to}>
                 <img src={`/images/${{ Movies: "movie" }[label] || label.toLowerCase()}-icon.svg`} alt="" />
                 {label}
               </NavLink>
             ))}</nav>
-            <button onClick={() => signOut(auth)}>Sign out</button>
+            <button className="signout" onClick={() => signOut(auth)}>Sign out</button>
           </>
         ) : (
           <button onClick={login}>Log in</button>

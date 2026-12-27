@@ -1,6 +1,5 @@
 // With a TMDB key in .env, real titles load. Without one, placeholders show.
-const key = import.meta.env.VITE_TMDB_KEY;
-
+const key = "efe11f6bb22e65e8c5c276f709179d3e";
 export let sections = ["Recommended for you", "New releases", "More to watch"];
 
 export let movies = Array.from({ length: 12 }, (_, i) => ({
